@@ -51,3 +51,45 @@ There is a number of options directly affecting library behavior and/or window a
 | log      | file              | 'bearlibterminal.log' | The name of a log file. Default is “bearlibterminal.log”.                                                                                                    |
 |          | level             | error                 | The logging level, one of “none”, “fatal”, “error”, “warning”, “info”, “debug”, “trace”.                                                                     |
 |          | mode              | truncate              | The log writing mode: “truncate” will restart log each time, “append” will continue to write to a single file.                                               |
+
+### Font and tileset management
+
+Beside the few fixed groups of library options, there may be any number of groups representing a font, tile or tileset in the following format:
+
+> [name ](font|offset): resource, param=value, ...;
+
+Some examples would be:
+
+> font: UbuntuMono-R.ttf, size=12;
+> runic font: runic.png, size=8x16, codepage=437;
+> 0x5E: curcumflex.png;
+> 0xE000: tileset.png, size=16x16, spacing=2x1;
+
+### name
+
+An optional name of some alternative font face, e. g. 'italic', 'runic', etc. Named fonts allow to use different styles of the same printable characters which will be available through [font=name] tag in the print function:
+
+terminal_print(2, 1, "Its eyes are [font=italic]glowing[/font].");
+
+### offset
+
+A number that specifies a code point of a single tile or a starting code point of a tileset. Individual tiles within a tileset are placed consecutively, so if tileset offset is 0xE000, then the first tile is 0xE000, the second one is 0xE001 and so on. Note that font characters and tiles share the same Unicode code space. Output functions (put, print) do not differentiate between 'characters', 'tiles' or 'sprites', they just use Unicode code points and the library renders whatever it is currently mapped to those code points:
+
+terminal_set("0x40: at.png, align=center"); // Replace '@' (ASCII code 0x40) with a better version.
+
+If you do not want for graphical tiles to overlap with text characters, it is recommended to use the specially reserved Unicode Private Use Area (0xE000-0xEFFF) code range for tileset offsets.
+
+### resource
+
+Resource describes the font, tile or tileset data. It may be a filename or a memory buffer description in address:size format:
+
+terminal_setf("font: %p:%d, size=8x16, codepage=437", buffer, size);
+
+It is also possible to load a tileset from an array of BGRA pixels. In this case you must specify the size of the raw image with 'raw-size' parameter:
+
+terminal_setf("0xE000: %p:%d, raw-size=%dx%d", pixels, W*H*4, W, H);
+
+### params
+
+The number of parameters and their meaning is different depending on resource format: bitmap image or truetype font. 
+
