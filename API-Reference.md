@@ -83,3 +83,69 @@ Layers are useful for various reasons. One is that BearLibTerminal allows tiles 
 Another use of layers is to logically separate the scene. Layers can be cleared and updated independently, so one can place parts of the scene in separate layers and update them without touching the others (for example, animated dungeon level and static UI).
 
 Current layer index can be read from TK_LAYER state slot.
+
+## clear
+
+void terminal_clear();
+
+This function clears entire scene (all layers). It also sets background color of every cell to the currently selected background color. 
+
+## clear_area
+
+void terminal_clear_area(int x, int y, int w, int h);
+
+This function clears a part of the currently selected layer. The arguments specify top-left corner and a size of a rectangular area to be cleared. When called on the first layer, it also sets background color of affected cells to the currently selected background color. 
+
+## crop
+
+void terminal_crop(int x, int y, int w, int h);
+
+This function sets a crop area of the current layer. Dimensions of the area are expressed in cells. Cropping is disabled either by setting area's width or height to zero or by clearing entire scene with clear. 
+
+## refresh
+
+void terminal_refresh();
+
+This function commits the scene for output. It also has an effect of redrawing the scene.
+
+BearLibTerminal does not draw to screen immediately upon put or print calls. Instead, the scene is constructed off-screen in a double-buffered manner. If the contents of the window are destroyed for some reason (for example, the window has been obstructed and operating system asking it to refresh), BearLibTerminal redraws an already commited “frontbuffer” scene. Only when this refresh function is called the modified scene will be actually brought to screen.
+
+The first call to this function since library initialization will show the window on screen. Between the open and first refresh calls, the window stays invisible.
+
+## put
+
+void terminal_put(int x, int y, int code);
+
+This function puts a tile associated with the given character code into a cell with coordinates x, y. If the specified code is not associated with any tile, library use not-a-character tile with thin rectangle on it.
+
+Note that character code must be an Unicode code point. Even if the currently selected font is a bitmap font with only a handful of tiles, BearLibTerminal internally maps those tiles to the proper Unicode code points. For example, euro sign if present will always be available by code point U+20AC unless the library is misconfigured.
+
+## pick
+
+int terminal_pick(int x, int y, int index);
+
+This function returns a code of a symbol/tile in the specified cell on a current layer. The index parameter specifies an index of a tile in the cell. If there is no such tile in the cell (or the cell is empty), the function will return 0. Therefore to enumerate tiles in a cell, you should increment index until zero is returned.
+
+The function does a reverse codepage translation of a tile code in accordance to terminal.encoding option.
+
+## pick_color
+
+color_t terminal_pick_color(int x, int y, int index);
+
+Returns a color of a tile in the specified cell. 
+
+## pick_bkcolor
+
+color_t terminal_pick_bkcolor(int x, int y);
+
+Returns a background color of the specified cell. 
+
+## put_ext
+
+void terminal_put_ext(int x, int y, int dx, int dy, int code, color_t* corners);
+
+This function is an advanced version of put allowing to also specify the tile offset and paint tile corners in different colors.
+
+The dx and dy parameters specify the tile offset in pixels relative to the normal position of that tile in a cell. When using composition there may be more than one tile in a cell and each of them will have its own offset values. Note that offset does not change the drawing order in any way. Even if the tile is visually shifted to the right or below the cell it belongs to, it will be drawn in usual cell-by-cell order and may become covered by the other tiles. Use layers in that situation.
+
+The corners parameter specifies an array of four color_t values describing individual colors of tile corners in the following order: top-left, bottom-left, bottom-right, top right (counter-clockwise starting from top-left). This feature allows smooth gradients and transitions between tiles. As with offset values, each tile in a cell has its own corner colors. If NULL is passed as the corners parameter, the current foreground color is used.
