@@ -165,8 +165,9 @@ This file must be in the common INI file format with few minor peculiarities:
 - Whitespace around property name or value is ignored.
 - Property line may contain a group of properties (see configuration string format).
 
-An example of configuration file would be: 
-```
+An example of configuration file would be:
+
+```ini
 # Line comment
 ; Another line comment
    This will also be treated as comment
