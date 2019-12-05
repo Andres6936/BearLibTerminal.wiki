@@ -92,7 +92,8 @@ terminal_setf("0xE000: %p:%d, raw-size=%dx%d", pixels, W*H*4, W, H);
 ### params
 
 The number of parameters and their meaning is different depending on resource format: bitmap image or truetype font. 
-| Type     | Option             | Default  | Description                                                                                               |
+
+| Type     | Option             | Default  | Description                                                                                       |
 |----------|--------------------|----------|-----------------------------------------------------------------------------------------------------------|
 | Bitmap   | size               |          | The size of a single tile in a tileset image. If not specified, the whole image is treated as one sprite. |
 |          | resize             |          | The size to which tiles (or sprite) should be resized.                                                    |
@@ -112,4 +113,3 @@ The number of parameters and their meaning is different depending on resource fo
 |          | use-box-drawing    | false    | Use font's Box Drawing characters, generate them otherwise.                                               |
 |          | use-block-elements | false    | Use font's Block Elements characters, generate them otherwise.                                            |
 |          | hinting            | normal   | Font hinting: “normal” (font's native hinter), “autohint” (FreeType's autohinter) or “none” (no hinting). |
-
