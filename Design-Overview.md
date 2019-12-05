@@ -121,4 +121,30 @@ with the following codepage:
 
 > 0xF00C, 0xF062, 0xF001, 0xF0E7, 0xF013, 0xF043
 
-will place exactly six ideograms from the [FontAwesome](http://fortawesome.github.io/Font-Awesome/) font to slots 0xE000 through 0xE005. 
+will place exactly six ideograms from the [FontAwesome](http://fortawesome.github.io/Font-Awesome/) font to slots 0xE000 through 0xE005.
+
+## Tile alignment
+
+ As noted somewhere above, tiles have alignment property which affects how they are drawn relative to the position of a cell. All tiles in a tileset share the same alignment:
+
+```cxx
+terminal_set("0xE000: tileset.png, size=10x20, align=center");
+```
+
+The default tile alignment is “center” and can be omitted when loading a tileset. This alignment is generally useful for character tiles because it places them in a usual way and allows for some size tolerance without visually breaking a line: 
+
+![](http://foo.wyrd.name/_media/en:bearlibterminal:design_align_center_v2.png)
+
+The other available tile alignments are: “top-left”, “bottom-left”, “top-right” and “bottom-right”. The top-left alignment is useful for tiles which are clearly bigger than one character cell, e. g. terrain tiles or monster pictures in a book: 
+
+![](http://foo.wyrd.name/_media/en:bearlibterminal:design_align_topleft.png)
+
+ The tile alignment can be further customized by specifying the size of an alignment region. The default size is 1×1 cell and can be overriden by the “spacing” attribute:
+
+```cxx
+terminal_set("0xE000: tileset.png, size=20x20, align=center, spacing=2x1");
+```
+
+It can be useful for cases like multi-cell monsters or initial letters:
+
+![](http://foo.wyrd.name/_media/en:bearlibterminal:design_align_bbox.png)
