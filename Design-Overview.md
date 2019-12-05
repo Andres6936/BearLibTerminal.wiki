@@ -90,4 +90,4 @@ Its just happens that Dwarf Fortress fonts are in codepage 437. There are a few 
 terminal_set("font: font.png, size=9x12, codepage=custom.txt");
 ```
 
-As you can see now, the main font is just a tileset loaded from starting code point “0”. There is a default built-in bitmap font generated from the [Fixedsys Excelsior](http://www.fixedsysexcelsior.com/) with a codepage matching the [WGL4](http://en.wikipedia.org/wiki/Windows_Glyph_List_4) list, which is automatically selected upon library initialization. 
+As you can see now, the main font is just a tileset loaded from starting code point “0”. There is a default built-in bitmap font generated from the [Fixedsys Excelsior](https://github.com/kika/fixedsys) with a codepage matching the [WGL4](http://en.wikipedia.org/wiki/Windows_Glyph_List_4) list, which is automatically selected upon library initialization. 
