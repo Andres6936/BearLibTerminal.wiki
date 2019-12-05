@@ -42,4 +42,52 @@ Which will produce something like this:
 
 ![](http://foo.wyrd.name/_media/en:bearlibterminal:design_single_tile.png)
 
-Note that tile size is not restricted by the library. You can have a tile as big as the window, e. g. background image for a menu. By default tile is centered in a cell but it can be easily overriden. 
+Note that tile size is not restricted by the library. You can have a tile as big as the window, e. g. background image for a menu. By default tile is centered in a cell but it can be easily overriden.
+
+## Bitmap tilesets
+
+ Assigning images one slot at a time is tedious and positively counterproductive. BearLibTerminal allows loading whole tilesets at once. Lets say a tileset contains four tiles, each of them is 16×16 pixels in size. It is loaded in almost the same way as a single tile:
+
+```cxx
+terminal_set("0x1000: tileset.png, size=16x16");
+```
+
+The only difference is that you have to specify a size of a single image in the tileset bitmap. The library will slice the bitmap up into pieces and assign them to the character code points. The order BeralibTerminal iterates over them is fixed: row by row, from left to right. By default the tiles are placed into consecutive slots. In the example above there will be four tiles assigned to character points 0x1000 through 0x1003.
+
+There is no difference between a tileset and a tile. A single tile is just a small tileset with one image.
+
+The number specified as the starting code point identifies the tile or tileset. To remove the loaded tilesets, you just have to say that there is nothing in the slots:
+
+```cxx
+terminal_set("0x5E: none; 0x1000: none");
+```
+
+## Bitmap fonts and codepages
+
+ Now there is a bit tricky part about using bitmap tilesets as a font. BearLibTerminal uses the Unicode plane for tiles. Usually you can just write:
+
+```cxx
+terminal_print(0, 0, "Unicode: α"); // UTF-8
+```
+
+And the library will look up the tile for greek symbol alpha in the U+03B1 slot, the number assigned by the Unicode standard. But most of the bitmap fonts usually come as a single image where all the glyphs are packed together, for example:
+
+![](http://foo.wyrd.name/_media/en:bearlibterminal:yoshis_island_opaque.png)
+
+ While the alpha symbol is 0x03B1 in Unicode, it may be placed anywhere in the image. For example, in the Dwarf Fortress font shown above, the beta symbol is in the 15th row, 1st column, which is the 224th image piece. Far from the 0x03B1. And no matter what starting code point you choose, you won't get all of the characters in their proper Unicode slots.
+
+This is where a codepage is used. A codepage is a simple mapping from one character code space to another. In this case it is a mapping from indices in the font bitmap to the Unicode code points. By specifying a codepage when loading a tileset you can instruct the library to place tiles not consecutively but according to some list.
+
+```cxx
+terminal_set("font: Nobbins.png, size=9x12, codepage=437");
+```
+
+The codes in a codepage are offsets from the starting code point. In the example above, the library reads a mapping for 224th index (which is 0x03B1 in the codepage 437), adds it to the starting point (the “font” part is just a synonym to zero) and places the tile in the right slot.
+
+Its just happens that Dwarf Fortress fonts are in codepage 437. There are a few codepages built into the BearLibTerminal, namely [437](http://en.wikipedia.org/wiki/Code_page_437), [866](http://en.wikipedia.org/wiki/Code_page_866), [1250](http://en.wikipedia.org/wiki/Windows-1250) and [1251](http://en.wikipedia.org/wiki/Windows-1251). However, you can use any codepage, e. g. custom one, by specifying a name of the codepage file:
+
+```cxx
+terminal_set("font: font.png, size=9x12, codepage=custom.txt");
+```
+
+As you can see now, the main font is just a tileset loaded from starting code point “0”. There is a default built-in bitmap font generated from the [Fixedsys Excelsior](http://www.fixedsysexcelsior.com/) with a codepage matching the [WGL4](http://en.wikipedia.org/wiki/Windows_Glyph_List_4) list, which is automatically selected upon library initialization. 
