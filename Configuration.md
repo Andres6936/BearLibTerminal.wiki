@@ -93,3 +93,23 @@ terminal_setf("0xE000: %p:%d, raw-size=%dx%d", pixels, W*H*4, W, H);
 
 The number of parameters and their meaning is different depending on resource format: bitmap image or truetype font. 
 
+| Type   | Option        | Default  | Description                                                                                               |
+|--------|---------------|----------|-----------------------------------------------------------------------------------------------------------|
+| Bitmap | size          |          | The size of a single tile in a tileset image. If not specified, the whole image is treated as one sprite. |
+|        | resize        |          | The size to which tiles (or sprite) should be resized.                                                    |
+|        | resize-filter | bilinear | The resizing filter: “nearest”, “bilinear” or “bicubic”.                                                  |
+|        | resize-mode   | stretch  | The resizing aspect mode: “stretch”, “fit” or “crop”.                                                     |
+|        | raw-size      |          | The dimensions of a raw memory image and it must be specified when loading from a pixel array.            |
+|        | codepage      | ascii    | The tileset codepage, most useful for fonts.                                                              |
+|        | align         | center   | The tile aligment for the tileset: “center”, “top-left”, “bottom-left”, “top-right” or “bottom-right”.    |
+|        | spacing       | 1x1      | The tile alignment area, in cells.                                                                        |
+|        | transparent   | auto     | The color of a background for image formats not supporting transparency.                                  |
+|        |               |          |                                                                                                           |
+|        |               |          |                                                                                                           |
+|        |               |          |                                                                                                           |
+|        |               |          |                                                                                                           |
+|        |               |          |                                                                                                           |
+|        |               |          |                                                                                                           |
+|        |               |          |                                                                                                           |
+|        |               |          |                                                                                                           |
+
