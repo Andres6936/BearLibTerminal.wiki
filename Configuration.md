@@ -170,7 +170,7 @@ An example of configuration file would be:
 ```ini
 # Line comment
 ; Another line comment
-   This will also be treated as comment
+// This will also be treated as comment
 
 [BearLibTerminal]
 log: file=bt.log, level=trace
