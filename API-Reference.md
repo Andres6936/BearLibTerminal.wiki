@@ -248,3 +248,35 @@ If read_str does not fit your needs, see TK CHAR/TK WCHAR states allowing for ma
 void terminal_delay(int period);
 
 Suspend the program execution for a specified amount of time (in milliseconds). 
+
+## color_from_name
+
+color_t color_from_name(const char* name); // + color_from_wname version for wchar_t string
+
+This function returns a numeric representation of a color from palette. The name is spelled in ”[brightness ]hue” form, e. g. “red”, “light green”, “darker #905025”.
+
+Possible values for brightness are: lightest, lighter, light, dark, darker, darkest.
+
+Hue (base color) may be specified in a number of ways:
+
+- By name: grey (or gray), red, flame, orange, amber, yellow, lime, chartreuse, green, sea, turquoise, cyan, sky, azure, blue, han, violet, purple, fuchsia, magenta, pink, crimson, transparent.
+- In a hexadecimal format: #RRGGBB or #AARRGGBB, e. g. #80905025
+- In a comma-separated decimal format: R,G,B or A,R,G,B e. g. 128,200,150,75
+- As a plain integer number formatted to a string, e. g. 16744448
+
+New named colors may be added to the default palette in a call to set: 
+
+terminal_set("palette.octarine = #50FF25");
+
+ Or in a configuration file:
+
+> [Palette]
+> lush = dark 80,255,37
+
+Note that print uses this function to parse the values of its color formatting tags. 
+
+## color_from_argb
+
+color_t color_from_argb(uint8_t alpha, uint8_t red, uint8_t green, uint8_t blue);
+
+This function is a simple utility function combining four separate 8-bit color channels into one 32-bit value. 
