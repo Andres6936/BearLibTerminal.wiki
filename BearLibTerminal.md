@@ -61,3 +61,21 @@ terminal.close()
 ```
 
 ## Download
+
+Archives for Windows, Linux and OS X contain library binary (both 32 and 64 bit versions), a quick showcase of library capabilities and header files for several programming languages. 
+
+Python version (library binary + wrapper module) may be installed directly from pypi:
+
+```sh
+pip install bearlibterminal
+```
+(You may want to adjust the command a bit, e. g. use pip3 for Python3 or add --user to install locally.)
+
+## License
+
+The library is licensed mainly under the [MIT license](http://opensource.org/licenses/MIT) with a few parts under other permissive licenses:
+
+- Modified [FreeType2](http://www.freetype.org/freetype2/): FreeType License.
+- [PicoPNG](http://lodev.org/lodepng/): zlib license.
+- [NanoJPEG](http://keyj.emphy.de/nanojpeg/): custom KeyJ's Research License.
+
