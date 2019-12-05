@@ -91,3 +91,34 @@ terminal_set("font: font.png, size=9x12, codepage=custom.txt");
 ```
 
 As you can see now, the main font is just a tileset loaded from starting code point “0”. There is a default built-in bitmap font generated from the [Fixedsys Excelsior](https://github.com/kika/fixedsys) with a codepage matching the [WGL4](http://en.wikipedia.org/wiki/Windows_Glyph_List_4) list, which is automatically selected upon library initialization. 
+
+## TrueType tilesets
+
+ A kind of a killer feature for BearLibTerminal is how it can use TrueType (.ttf) fonts as a source for tilesets. You can set it as a main font:
+
+```cxx
+terminal_set("font: UbuntuMono-R.ttf, size=12");
+```
+
+And the library will take care of rasterizing the tiles and placing them into correct slots. An example was already shown at the very top of the page:
+
+![](http://foo.wyrd.name/_media/en:bearlibterminal:impersonated_gnome_terminal_v2.png)
+
+ The way TrueType tilesets work is almost the same as bitmap tilesets. You can load several of them to a different starting code points. However, the are some differences.
+
+The simplest one is the way TrueType tilesets handle the “size” parameter. Here the option means the size to which the vector glyphs will be rasterized to, and can come in two forms:
+
+- size=12: it specifies an average height of a lowercase letter, in pixels. Be wary that depending to the font face, the actual size of a tile may vary wildly.
+- size=8×16: it specifies a size of a tile directly. The library will try and use the biggest font size fitting this size.
+
+The other difference is that the codepage meaning is pretty much inverted. Nowadays TrueType fonts come with a codepage built in, so the BearLibTerminal does not need an assistance to figure out where each tile goes. This also means loading a TrueType tileset to some arbitrary starting code point will mess things up by introducing an offset to the mapping. Therefore, codepage for a TrueType tileset describes a reverse mapping: from Unicode to relative indices. This allows to load a select number of “characters” from a TrueType font to a number of consecutive slots. For example: 
+
+```cxx
+terminal_set("0xE000: fontawesome.ttf, size=16x16, codepage=fontawesome.txt");
+```
+
+with the following codepage:
+
+> 0xF00C, 0xF062, 0xF001, 0xF0E7, 0xF013, 0xF043
+
+will place exactly six ideograms from the [FontAwesome](http://fortawesome.github.io/Font-Awesome/) font to slots 0xE000 through 0xE005. 
