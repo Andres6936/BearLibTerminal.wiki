@@ -28,4 +28,14 @@ Quoting of string values is mostly optional and required only if value contains 
 
 ### Library configuration
 
-There is a number of options directly affecting library behavior and/or window appearance: 
+There is a number of options directly affecting library behavior and/or window appearance:
+
+| Group    | Option     | Default           | Description                                                                                                                         |
+|----------|------------|-------------------|-------------------------------------------------------------------------------------------------------------------------------------|
+| terminal | encoding   | utf8              | The encoding/codepage used for unibyte strings. It may be set to some ANSI codepage, e. g. Windows-1251.                            |
+| window   | size       | 80×25             | The size of a window in cells.                                                                                                      |
+|          | cellsize   | auto              | The size of a cell in pixels or “auto” if the size should be selected based on the font.                                            |
+|          | title      | 'BearLibTerminal' | The title of the library window.                                                                                                    |
+|          | icon       | -                 | The name of an *.ico file to use for the library window. For Windows, default icon is built into the library.                       |
+|          | resizeable | false             | The flag controlling window resizeability. If set, user can change window size and the application will receive a TK_RESIZED event. |
+|          | fullscreen | false             | The virtual flag allowing to manually set fullscreen mode.                                                                          |
