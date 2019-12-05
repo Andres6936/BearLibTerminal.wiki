@@ -166,18 +166,19 @@ This file must be in the common INI file format with few minor peculiarities:
 - Property line may contain a group of properties (see configuration string format).
 
 An example of configuration file would be: 
+```
+# Line comment
+; Another line comment
+   This will also be treated as comment
 
-> # Line comment
-> ; Another line comment
->   This will also be treated as comment
+[BearLibTerminal]
+log: file=bt.log, level=trace
+font: UbuntuMono-R.ttf, size=12
+window.title='Configuration file example'
 
-> [BearLibTerminal]
-> log: file=bt.log, level=trace
-> font: UbuntuMono-R.ttf, size=12
-> window.title='Configuration file example'
-
-> [Game]
-> tile-size = 16 ; Everything after semicolon is ignored
+[Game]
+tile-size = 16 ; Everything after semicolon is ignored
+```
 
 Configuration file name is not fixed, the library will search for a suitable file. Unless there is an file named after the application, first available INI file will be used. Files from current working directory has higher priority, but the directory with executable is also searched. Therefore it is possible to reuse an existing INI file.
 
