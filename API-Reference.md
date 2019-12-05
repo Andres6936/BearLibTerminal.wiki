@@ -30,4 +30,56 @@ The function returns boolean value where false means initialization has failed. 
 
 void terminal_close();
 
-Symmetric to open, this function closes the window and deinitializes BearLibTerminal instance. 
+Symmetric to open, this function closes the window and deinitializes BearLibTerminal instance.
+
+## set
+
+int terminal_set(const char* s); // + setf, wset, and wsetf flavours
+
+This is probably the most complex function in BearLibTerminal API. Configuring library options and mechanics, managing fonts, tilesets and even configuration file is performed with it.
+
+The function accepts a “configuration string” with various options described in it:
+
+> window.title='game';
+> font: UbuntuMono-R.ttf, size=12;
+> ini.settings.tile-size=16;
+
+For an information about configuration string format, library options and overall function behavior, refer to the separate configuration page.
+
+## color
+
+void terminal_color(color_t color);
+
+This function sets the current foreground color which will be used by all output functions called later. The color_t type is a 32-bit unsigned integer describing color in BGRA (0xAARRGGBB) format. This numeric color representation can be constructed directly or by color from argb and color from name utility functions. For most languages including C++ there is also an overloaded version taking color name as a string (see color from name and language-specific notes).
+
+The numeric value of current foreground color can be retrieved by reading TK_COLOR state.
+
+## bkcolor
+
+void terminal_bkcolor(color_t color);
+
+Similar to color this function sets the current background color. Otherwise the function behaves exactly as its foreground counterpart. Note that only the first, lowest layer of cells has background.
+
+The numeric value of current background color can be retrieved by reading TK_BKCOLOR state.
+
+## composition
+
+void terminal_composition(int mode);
+
+This function sets character composition mode. When composition is off, putting a tile in a cell (by put or print) simply replaces the contents of that cell. When composition is on, however, the tile is added to the cell's tile stack. This has visual effect of combining several tiles into one. There is no enforced limit to number of tiles in a single cell. Note that each tile in the stack has its own foreground color and offset (see put ext).
+
+Parameter mode may be one of: TK_OFF (default), TK_ON.
+
+Current composition mode can be retrieved by reading TK_COMPOSITION state.
+
+## layer
+
+void terminal_layer(int layer);
+
+This function selects the current layer of character cells. The argument is an index from 0 to 255 where 0 is the lowest (default) layer. Only the first layer has background, for layers 1 and above the background color set by bkcolor has no effect. Note that clear area affects only the current layer while clear wipes the entire scene.
+
+Layers are useful for various reasons. One is that BearLibTerminal allows tiles bigger than one character cell. But the scene is drawn cell by cell in fixed left-to-right, top-to-bottom order. This makes imposible for the big tile to properly cover cells to the right and below because those will be drawn later. With layers the scene can be separated into several parts with strict Z-ordering between them.
+
+Another use of layers is to logically separate the scene. Layers can be cleared and updated independently, so one can place parts of the scene in separate layers and update them without touching the others (for example, animated dungeon level and static UI).
+
+Current layer index can be read from TK_LAYER state slot.
