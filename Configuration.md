@@ -113,3 +113,72 @@ The number of parameters and their meaning is different depending on resource fo
 |          | use-box-drawing    | false    | Use font's Box Drawing characters, generate them otherwise.                                               |
 |          | use-block-elements | false    | Use font's Block Elements characters, generate them otherwise.                                            |
 |          | hinting            | normal   | Font hinting: “normal” (font's native hinter), “autohint” (FreeType's autohinter) or “none” (no hinting). |
+
+Font and tileset options are set or replaced altogether. All relevant options for a tileset must be specified in a single set call.
+
+Bitmap tileset description examples:
+
+> font: somefont.png, size=8x16, codepage=1251;
+> 0xE000: walls.bmp, size=32x32, spacing=4x2;
+> 0xE100: background.jpg, resize=640x400, resize-filter=bicubic, align=top-left;
+
+ TrueType tileset description examples:
+
+> font: somefont.ttf, size=12;
+> 0xE000: otherfont.ttf, size=8x16, codepage=1251;
+> 0xE100: fontawesome.ttf, size=32x32, spacing=4x2, codepage=fontawesome-cp.txt;
+
+To remove the tileset, set the main value of its option group to 'none' (no other properties required in this case):
+
+> 0xE000: none
+
+### Modifying configuration file
+
+It is possible to add, modify or remove an option from the library's configuration file by providing its name in the ini.section.property format:
+
+> ini.game.tile-size = 16
+
+In the example above, the library will modify the 'tile-size' property in 'game' section.
+
+If there is no such property or section in the configuration file, it will be added. To remove a property from the file, specify an empty value. This means it is impossible to programmatically set property to an empty string, so use some meaningful default value instead.
+
+## get
+
+This function retrieves the value of an option (a library option or a property from the configuration file). If no such option is available, the supplied default value is returned:
+
+const char* tile_size = terminal_get("ini.game.tile-size", "24");
+
+Right now only library and configuration options may be queried, retrieving font/tileset properties is not supported yet.
+
+In C/C++ interface, memory of the returned string is managed by the library and remains valid until the next get call with the same option/property name (but immediately copying the value is encouraged). The return value will always be a valid C string, even if there is no such option and no default value was provided (an empty string is returned in this case).
+
+### Configuration file
+
+Since 0.12, a special configuration file may be used to provide initial library configuration and a storage for arbitrary application-specific options.
+
+This file must be in the common INI file format with few minor peculiarities:
+
+- Both # and ; may be used for comments. Lines starting from whitespace are also ignored.
+- Section and property names are not case sensitive (but library tries to preserve the casing when modifying).
+- Duplicate (reopened) sections are allowed.
+- The library does not understand slash-escaping, “\n” is a string of two regular characters.
+- Whitespace around property name or value is ignored.
+- Property line may contain a group of properties (see configuration string format).
+
+An example of configuration file would be: 
+
+> # Line comment
+> ; Another line comment
+>   This will also be treated as comment
+
+> [BearLibTerminal]
+> log: file=bt.log, level=trace
+> font: UbuntuMono-R.ttf, size=12
+> window.title='Configuration file example'
+
+> [Game]
+> tile-size = 16 ; Everything after semicolon is ignored
+
+Configuration file name is not fixed, the library will search for a suitable file. Unless there is an file named after the application, first available INI file will be used. Files from current working directory has higher priority, but the directory with executable is also searched. Therefore it is possible to reuse an existing INI file.
+
+When terminal instance being initialized (via the call to terminal_open), the library will search for configuration file. If found, it will use “BearLibTerminal” section to perform initial configuration, then proceed as usual. During initial configuration logging options are applied first. Everything else is grouped and applied on per-group basis in separate set calls, so that if there is some problem with particular option, it will not cause library to reject entire configuration.
