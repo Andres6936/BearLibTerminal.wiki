@@ -149,3 +149,102 @@ This function is an advanced version of put allowing to also specify the tile of
 The dx and dy parameters specify the tile offset in pixels relative to the normal position of that tile in a cell. When using composition there may be more than one tile in a cell and each of them will have its own offset values. Note that offset does not change the drawing order in any way. Even if the tile is visually shifted to the right or below the cell it belongs to, it will be drawn in usual cell-by-cell order and may become covered by the other tiles. Use layers in that situation.
 
 The corners parameter specifies an array of four color_t values describing individual colors of tile corners in the following order: top-left, bottom-left, bottom-right, top right (counter-clockwise starting from top-left). This feature allows smooth gradients and transitions between tiles. As with offset values, each tile in a cell has its own corner colors. If NULL is passed as the corners parameter, the current foreground color is used.
+
+## print
+
+dimensions_t terminal_print(int x, int y, const char* s); // + printf, wprint and wprintf flavours
+dimensions_t terminal_print_ext(int x, int y, int width, int height, int align, const char* s); // + terminal_[w]print[f]_ext
+
+This function prints a string starting from given coordinates. Each individual symbol is placed separately as if by calling put(_ext, i. e. print takes full advantage of selected color, layer and composition options.
+
+print_ext prints a string with optional auto-wrapping and alignment. Alignment may be one or a combination of: TK_ALIGN_DEFAULT (top-left), TK_ALIGN_LEFT, TK_ALIGN_RIGHT, TK_ALIGN_CENTER (center horizontally), TK_ALIGN_TOP, TK_ALIGN_BOTTOM, TK_ALIGN_MIDDLE (center vertically).
+
+Behavior of print function may be modified by a number of tags in the string:
+
+- Foreground and background colors: [color=red] or [bkcolor=gray]. Color names are parsed by color from name function.
+- Arbitrary character codes: [U+E001] or [0xE001].
+- Symbol combining: a[+]^ will produce something similar to â. Combining is done as if by placing two tiles into single cell with composition enabled.
+- Pixel offset: [offset=4,8]. This adds an offset to every character placed by print, as if they were printed by put ext function.
+- Font change: [font=somename]. Enables output in additional font faces.
+
+Colors, pixel offset and font shift can be canceled by placing a symmetric closing tag, e. g. [/color] or [/offset]. Note that these are simple set/reset commands and they cannot be truly nested. There is no need to manually cancel every tag mentioned in a string because all of the effects are local to a single print call.
+
+terminal_printf("[offset=%d,%d]g[+][color=red]^[/color] (red-hooded goblin)", dx, dy);
+
+To print a single [ or ] bracket, just double it.
+
+This function returns the size of a string printed on the screen.
+
+## measure
+
+dimensions_t terminal_measure(const char* s); // all [w]measure[f] flavours
+dimensions_t terminal_measure_ext(int width, int height, const char* s); // + terminal_[w]measure[f]_ext
+
+This function returns the size a string would have if printed on the screen. measure_ext measures a string auto-wrapped within bbox (width, height). Note that unlike print_ext there is no alignment argument since it does not affect the size. 
+
+## state
+
+int terminal_state(int slot);
+
+This function returns the current value of the state slot. These slots represent the library state: current foreground color, number of rows or columns, size of a cell, whether the key is pressed or not, etc.
+
+Most of the states are updated only by reading input events with read function. These states are kept consistent to each other, e. g. this key combination check will work correctly even if the keys are long released: 
+
+int key = terminal_read();
+ 
+if (key == TK_A)
+{
+    if (terminal_state(TK_SHIFT))
+    {
+        // Shift+A
+    }
+    else
+    {
+        // Just A
+    }
+}
+
+The state function and input queue are described in greater detail on the separate page about input. There is also a list of all properties that can be retieved with the state function on that page. 
+
+## check
+
+int terminal_check(int slot);
+
+This is a simple wrapper around state function. In a lot of programming languages numerical and boolean types are not compatible so checking logically boolean properties with state may become unnecessary verbose. So you can use check to test some property.
+
+The wrapper is “backported” to C/C++ API from the other bindings for better similarity between them.
+
+## has_input
+
+int terminal_has_input();
+
+This function returns a boolean value indicating input availability: true means that next read call will return a 
+value without blocking. 
+
+## read
+
+int terminal_read();
+
+This function returns the next event from input queue. If there is no more events in the queue, read will wait for an event to come. If this blocking behaviour is not desirable, you can check has input before calling read. 
+
+## peek
+
+int terminal_peek();
+
+Similar to read but does not remove the event from the internal queue. The next peek or read call will return the same value. This is non-blocking function: if the queue is empty, it will not wait and return 0. 
+
+## read_str
+
+color_t terminal_read_str(int x, int y, char* buffer, int max); // + read_wstr wide-char overload
+
+This function does a simple blocking read of a string without any parsing. User input is displayed at specified coordinates and also limited to specified length so it can be used in game interface. The function displays user input within current layer and restores the scene before return. It is an application's responsibility to keep the result on screen.
+
+The function returns the size of a string if user has confirmed input by pressing Enter, or TK_INPUT_CANCELLED if operation was cancelled by pressing ESCAPE or closing the window.
+
+If read_str does not fit your needs, see TK CHAR/TK WCHAR states allowing for manual text input.
+
+## delay
+
+void terminal_delay(int period);
+
+Suspend the program execution for a specified amount of time (in milliseconds). 
