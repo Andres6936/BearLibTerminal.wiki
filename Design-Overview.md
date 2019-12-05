@@ -40,6 +40,6 @@ terminal_print(2, 2, "once again: ^");
 
 Which will produce something like this: 
 
-![](http://foo.wyrd.name/_media/en:bearlibterminal:design_single_tile.pngn)
+![](http://foo.wyrd.name/_media/en:bearlibterminal:design_single_tile.png)
 
 Note that tile size is not restricted by the library. You can have a tile as big as the window, e. g. background image for a menu. By default tile is centered in a cell but it can be easily overriden. 
