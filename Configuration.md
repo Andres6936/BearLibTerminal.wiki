@@ -17,7 +17,8 @@ It is possible to set several options at once. However, this function tries to b
 A string passed to the function specifies a set of key-value parameters separated by semicolons: 
 
 ```ini
-window.title='foo'; window.size=80x25;
+window.title='foo';
+window.size=80x25;
 ```
 
 Related parameters can be grouped together: 
