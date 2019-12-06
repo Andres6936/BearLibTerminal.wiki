@@ -3,7 +3,7 @@ MSVC, source code and string literals
 MSVC provides as much as 5 (five) UTF encoding options for saving sources:
 
 - Normal human UTF-8
-- UTF-8, but with a BOM (byte order mark, which in the case of UTF-8 is not recommended by the Unicode standard, is one headache)
+- UTF-8, but with a BOM (byte order mark, which in the case of UTF-8 [is not recommended](https://stackoverflow.com/a/2223926) by the Unicode standard, is one headache)
 - Rare beast UTF-7 (is it somewhere other than IMAP?)
 - UTF-16 LE
 - UTF-16 BE
