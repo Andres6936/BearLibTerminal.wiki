@@ -6,12 +6,14 @@ Input in the BearLibTerminal is handled with read, read str, has input, state an
 
 This function returns the next event from input queue:
 
+```cxx
 int key = terminal_read();
  
 if (key == TK_ESCAPE)
 {
     // Quit
 }
+```
 
 If there is no more events in the queue, read will wait for an event to come. If this blocking behaviour is not desirable, you can check has input before calling read.
 
@@ -25,12 +27,14 @@ This function does a simple blocking read of a string without any parsing. User 
 
 The function returns the size of a string if user has confirmed input by pressing Enter, or TK_INPUT_CANCELLED if operation was cancelled by pressing ESCAPE or closing the window. 
 
+```cxx
 wchar_t s[32] = L"Hello";
  
 if (terminal_read_wstr(2, 1, s, sizeof(s)-1) >= 0)
 {
     terminal_wprintf(L"You entered: \"%ls\"", s);
 }
+```
 
 If read_str does not fit your needs, see TK CHAR/TK WCHAR states allowing for manual text input. 
 
@@ -38,15 +42,18 @@ If read_str does not fit your needs, see TK CHAR/TK WCHAR states allowing for ma
 
 This function returns a boolean value indicating immediate input availability. If has_input returns true, the next call to read is guaranteed not to block.
 
+```cxx
 while (terminal_has_input())
 {
     int key = terminal_read();
 }
+```
 
 ### state
 
 This function queries the current numeric value of a library property. For input it is used to get different event properties, see the table below.
 
+```cxx
 int key = terminal_read();
  
 if (key == TK_MOUSE_MOVE)
@@ -54,6 +61,7 @@ if (key == TK_MOUSE_MOVE)
     int x = terminal_state(TK_MOUSE_X);
     int y = terminal_state(TK_MOUSE_Y);
 }
+```
 
 Note that values returned by state function may not reflect the exact real-time value of a property, but the “current” one in respect to the input queue and already dequeued events. More...
 
@@ -61,6 +69,7 @@ Note that values returned by state function may not reflect the exact real-time 
 
 This is a simple wrapper around state function. In a lot of programming languages numerical and boolean types are not compatible so checking logically boolean properties with state may become unnecessary verbose. So you can use check to test some property.
 
+```cxx
 int key = terminal_read();
  
 if (key == TK_Z)
@@ -74,11 +83,13 @@ if (key == TK_Z)
         // 'z': cast a spell
     }
 }
+```
 
 ## Input options
 
 These options are configured by the set function:
 
+```ini
 terminal_set
 (
     "input:"
@@ -88,6 +99,7 @@ terminal_set
     "mouse-cursor = true,"
     "filter=[keyboard];"
 );
+```
 
 ### input.cursor-symbol
 
