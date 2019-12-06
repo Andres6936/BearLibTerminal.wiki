@@ -21,7 +21,7 @@ terminal.close()
 
 For this to work, you must:
 
-- Place the library binary file in a folder searched by Lua module loader, e. g. in the same directory as the script file.
+- Place the library binary file in a folder searched by Lua [module loader](https://www.lua.org/manual/5.3/manual.html#pdf-package.searchers), e. g. in the same directory as the script file.
 - Make sure the binary is named BearLibTerminal.dll/.so/.dylib – meaning under Linux and OS X you'll have to symlink or rename the file to remove its usual 'lib' prefix. This is just how Lua module loader works, it looks for a file without prefixes.
 
 ## API
