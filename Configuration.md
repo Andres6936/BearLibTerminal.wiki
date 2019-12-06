@@ -16,17 +16,23 @@ It is possible to set several options at once. However, this function tries to b
 
 A string passed to the function specifies a set of key-value parameters separated by semicolons: 
 
-> window.title='foo'; window.size=80x25;
+```ini
+window.title='foo'; window.size=80x25;
+```
 
 Related parameters can be grouped together: 
 
-> window: title='foo', size=80x25;
+```ini
+window: title='foo', size=80x25;
+```
 
 Extra spaces, commas and semicolons are ignored. For now, all newline characters are also ignored, even inside quoted values, but this may change.
 
 Quoting of string values is mostly optional and required only if value contains some delimiter characters like semicolons or you want to preserve leading/trailing whitespaces. Quoting may be done with both single and double quotes. There is no escape sequences besides Pascal-like double-quote escaping:
 
-> window.title='I''m feeling lucky!';
+```ini
+window.title='I''m feeling lucky!';
+```
 
 ### Library configuration
 
@@ -58,14 +64,18 @@ There is a number of options directly affecting library behavior and/or window a
 
 Beside the few fixed groups of library options, there may be any number of groups representing a font, tile or tileset in the following format:
 
-> [name ](font|offset): resource, param=value, ...;
+```ini
+[name ](font|offset): resource, param=value, ...;
+```
 
 Some examples would be:
 
-> font: UbuntuMono-R.ttf, size=12;
-> runic font: runic.png, size=8x16, codepage=437;
-> 0x5E: curcumflex.png;
-> 0xE000: tileset.png, size=16x16, spacing=2x1;
+```ini
+font: UbuntuMono-R.ttf, size=12;
+runic font: runic.png, size=8x16, codepage=437;
+0x5E: curcumflex.png;
+0xE000: tileset.png, size=16x16, spacing=2x1;
+```
 
 ### name
 
@@ -128,25 +138,33 @@ Font and tileset options are set or replaced altogether. All relevant options fo
 
 Bitmap tileset description examples:
 
-> font: somefont.png, size=8x16, codepage=1251;
-> 0xE000: walls.bmp, size=32x32, spacing=4x2;
-> 0xE100: background.jpg, resize=640x400, resize-filter=bicubic, align=top-left;
+```ini
+font: somefont.png, size=8x16, codepage=1251;
+0xE000: walls.bmp, size=32x32, spacing=4x2;
+0xE100: background.jpg, resize=640x400, resize-filter=bicubic, align=top-left;
+```
 
  TrueType tileset description examples:
 
-> font: somefont.ttf, size=12;
-> 0xE000: otherfont.ttf, size=8x16, codepage=1251;
-> 0xE100: fontawesome.ttf, size=32x32, spacing=4x2, codepage=fontawesome-cp.txt;
+```ini
+font: somefont.ttf, size=12;
+0xE000: otherfont.ttf, size=8x16, codepage=1251;
+0xE100: fontawesome.ttf, size=32x32, spacing=4x2, codepage=fontawesome-cp.txt;
+```
 
 To remove the tileset, set the main value of its option group to 'none' (no other properties required in this case):
 
-> 0xE000: none
+```ini
+0xE000: none
+```
 
 ### Modifying configuration file
 
 It is possible to add, modify or remove an option from the library's configuration file by providing its name in the ini.section.property format:
 
-> ini.game.tile-size = 16
+```ini
+ini.game.tile-size = 16
+```
 
 In the example above, the library will modify the 'tile-size' property in 'game' section.
 
@@ -156,7 +174,9 @@ If there is no such property or section in the configuration file, it will be ad
 
 This function retrieves the value of an option (a library option or a property from the configuration file). If no such option is available, the supplied default value is returned:
 
+```cxx
 const char* tile_size = terminal_get("ini.game.tile-size", "24");
+```
 
 Right now only library and configuration options may be queried, retrieving font/tileset properties is not supported yet.
 
